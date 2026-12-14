@@ -1,0 +1,5 @@
+/* 畫面佔滿整個視窗，不出現捲軸 */
+html, body { margin: 0; height: 100%; overflow: hidden; background: #111; font-family: "Microsoft JhengHei", "Noto Sans TC", sans-serif; }
+canvas { display: block; }
+#hud { position: fixed; inset: 0; pointer-events: none; }
+#arcade { position: fixed; inset: 0; display: none; }

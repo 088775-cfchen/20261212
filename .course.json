@@ -1,0 +1,192 @@
+{
+  "courseId": "p5-ab",
+  "week": "期末練習",
+  "assignment": "小鎮電玩店測驗",
+  "title": "程式設計與實習（一）：小鎮電玩店測驗（three.js 兩小時實作）",
+  "deadline": "2026-12-21",
+  "repoName": "20261212",
+  "scaffold": "full",
+  "requiredFiles": [
+    "index.html",
+    "main.js",
+    "arcade.js",
+    "style.css",
+    "data/questions.csv"
+  ],
+  "acceptance": [
+    "當我開啟網頁，應該看到一塊有道路、房子和樹的小鎮",
+    "當我找電玩店，應該看到屋頂上「GAME 電玩店」的招牌和門",
+    "當我把視窗縮小，應該看到畫面跟著縮放、沒有變形",
+    "當我按住 ↑，應該看到主角往前走、手腳擺動，相機跟著",
+    "當我撞到房子，應該看到主角停住、不會穿牆",
+    "當我走到草地邊緣，應該看到主角走不出去",
+    "當我走到電玩店門口，應該看到「按 E 進入電玩店」",
+    "當我按 E，應該看到畫面變黑再進到有 3 台機台的店裡",
+    "當我在中間機台前按 E，應該看到測驗機打開（目前是「還沒做好」的畫面）",
+    "當我走到 EXIT 按 E，應該回到小鎮",
+    "當我在機台前按 E，應該看到閃爍的 INSERT COIN",
+    "當我答對，應該聽到 8-bit 音效、SCORE 加 100",
+    "當我答錯或時間到，應該看到少一顆愛心、螢幕震動",
+    "當我按 EXIT，應該回到店裡、可以繼續走路",
+    "當我在瀏覽器 F12 切換成手機模式，按住 ↑ 按鈕，應該看到主角往前走",
+    "當我走到門口按「E」按鈕，應該進到電玩店",
+    "當我把手機轉成直立，應該看到測驗機的題目和按鈕都在畫面裡"
+  ],
+  "cards": [
+    {
+      "name": "學習1：搭出一塊小鎮街區",
+      "fields": {
+        "role": {
+          "example": "你是熟悉 three.js 和網頁遊戲的程式老師，請用大一同學聽得懂的話說明你改了哪裡"
+        },
+        "goal": {
+          "example": "把方塊換成一塊 3D 小鎮街區：地面、十字路口、5 棟房子和樹，其中一棟是「電玩店」"
+        },
+        "audience": {
+          "example": "大一同學與老師，在電腦（鍵盤滑鼠）和手機（觸控）上試玩"
+        },
+        "content": {
+          "example": "地面是 40×40 的草地，中間有十字形灰色道路；4 棟一般房子用方塊加三角屋頂（Cone 4 面）組成，顏色都不同；電玩店放在路口旁，比較大、深紫色，屋頂上有發光招牌，用 CanvasTexture 寫「GAME 電玩店」（霓虹粉紅字、黑底），正面有一扇明顯的門；另外放 8 棵樹（圓柱樹幹＋球形樹冠）"
+        },
+        "layout": {
+          "example": "相機從斜上方看整個街區（等角視角的感覺）；畫面全螢幕，改變視窗大小時跟著調整"
+        },
+        "interaction": {
+          "example": "這一步還不用操作，只要畫面正確；加入環境光和一盞會產生陰影的太陽光，房子要有影子"
+        },
+        "constraints": {
+          "example": "three.js 用資料夾裡的 lib/three.module.js，寫法是 import * as THREE from \"three\"（index.html 已設定 importmap），不要用 CDN，也不要載入外部模型、圖片或字型。3D 物件全部用 three.js 內建幾何（Box、Cylinder、Cone、Sphere、Plane）組合，招牌文字用 CanvasTexture 畫。3D 小鎮寫在 main.js，電玩測驗機寫在 arcade.js（main.js 用 import { openArcade } from \"./arcade.js\" 呼叫），index.html 不要改。題目在 data/questions.csv，用相對路徑讀取。請給我這一步要改的檔案的完整內容並註明檔名，每一段程式都加上中文註解，已經完成的功能要保留",
+          "hint": "老師已寫好共同限制，按一下帶入；這一步有特別要求再補在後面"
+        },
+        "acceptance": {
+          "example": "當我開啟網頁，應該看到一塊有道路、房子和樹的小鎮\n當我找電玩店，應該看到屋頂上「GAME 電玩店」的招牌和門\n當我把視窗縮小，應該看到畫面跟著縮放、沒有變形"
+        }
+      }
+    },
+    {
+      "name": "學習2：主角在街上走",
+      "fields": {
+        "role": {
+          "example": "你是熟悉 three.js 和網頁遊戲的程式老師，請用大一同學聽得懂的話說明你改了哪裡"
+        },
+        "goal": {
+          "example": "加入一個用幾何組合的主角，可以用方向鍵或 WASD 在街區裡走，相機跟在後面"
+        },
+        "audience": {
+          "example": "大一同學與老師，在電腦（鍵盤滑鼠）和手機（觸控）上試玩"
+        },
+        "content": {
+          "example": "主角用 Box 身體、Sphere 頭、Cylinder 手腳組成，放在一個 THREE.Group 裡，戴一頂顏色鮮豔的帽子"
+        },
+        "layout": {
+          "example": "第三人稱相機：在主角後上方，用 lerp 平滑跟隨；主角一開始站在街區入口（道路的一端）"
+        },
+        "interaction": {
+          "example": "↑/W 前進、↓/S 後退、←/A 和 →/D 轉向；走路時手腳前後擺動、身體上下輕微跳動，停下來就恢復；移動速度用每一格經過的時間計算（clock.getDelta()），不同電腦速度一樣；主角不能穿過房子（用每棟房子的方框做碰撞判斷），也不能走出草地"
+        },
+        "constraints": {
+          "example": "three.js 用資料夾裡的 lib/three.module.js，寫法是 import * as THREE from \"three\"（index.html 已設定 importmap），不要用 CDN，也不要載入外部模型、圖片或字型。3D 物件全部用 three.js 內建幾何（Box、Cylinder、Cone、Sphere、Plane）組合，招牌文字用 CanvasTexture 畫。3D 小鎮寫在 main.js，電玩測驗機寫在 arcade.js（main.js 用 import { openArcade } from \"./arcade.js\" 呼叫），index.html 不要改。題目在 data/questions.csv，用相對路徑讀取。請給我這一步要改的檔案的完整內容並註明檔名，每一段程式都加上中文註解，已經完成的功能要保留",
+          "hint": "老師已寫好共同限制，按一下帶入；這一步有特別要求再補在後面"
+        },
+        "acceptance": {
+          "example": "當我按住 ↑，應該看到主角往前走、手腳擺動，相機跟著\n當我撞到房子，應該看到主角停住、不會穿牆\n當我走到草地邊緣，應該看到主角走不出去"
+        }
+      }
+    },
+    {
+      "name": "學習3：走進電玩店",
+      "fields": {
+        "role": {
+          "example": "你是熟悉 three.js 和網頁遊戲的程式老師，請用大一同學聽得懂的話說明你改了哪裡"
+        },
+        "goal": {
+          "example": "主角走到電玩店門口時可以進去，裡面是一間有 3 台電玩機台的房間"
+        },
+        "audience": {
+          "example": "大一同學與老師，在電腦（鍵盤滑鼠）和手機（觸控）上試玩"
+        },
+        "content": {
+          "example": "店內場景：深色地板、四面牆、天花板有紫色和藍色的點光源（霓虹燈感覺）；3 台電玩機台排成一排，每台是直立的機箱＋斜面控制台＋發光螢幕（MeshStandardMaterial 的 emissive），中間那台螢幕最亮，上方寫「QUIZ」；門口有綠色「EXIT」標示"
+        },
+        "layout": {
+          "example": "在畫面下方中央顯示提示文字（放在 #hud 裡），進到店裡時相機改成站在門口看向機台"
+        },
+        "interaction": {
+          "example": "主角距離門口 2 公尺內，顯示「按 E 進入電玩店」；按 E 後畫面淡出變黑 0.5 秒，切換成店內場景再淡入；店內主角可以走動（同樣不能穿牆）；走到中間機台前顯示「按 E 開始測驗」，按 E 呼叫 openArcade()，離開測驗機後回到店內；走到 EXIT 按 E 回到小鎮的門口"
+        },
+        "constraints": {
+          "example": "three.js 用資料夾裡的 lib/three.module.js，寫法是 import * as THREE from \"three\"（index.html 已設定 importmap），不要用 CDN，也不要載入外部模型、圖片或字型。3D 物件全部用 three.js 內建幾何（Box、Cylinder、Cone、Sphere、Plane）組合，招牌文字用 CanvasTexture 畫。3D 小鎮寫在 main.js，電玩測驗機寫在 arcade.js（main.js 用 import { openArcade } from \"./arcade.js\" 呼叫），index.html 不要改。題目在 data/questions.csv，用相對路徑讀取。請給我這一步要改的檔案的完整內容並註明檔名，每一段程式都加上中文註解，已經完成的功能要保留",
+          "hint": "老師已寫好共同限制，按一下帶入；這一步有特別要求再補在後面"
+        },
+        "acceptance": {
+          "example": "當我走到電玩店門口，應該看到「按 E 進入電玩店」\n當我按 E，應該看到畫面變黑再進到有 3 台機台的店裡\n當我在中間機台前按 E，應該看到測驗機打開（目前是「還沒做好」的畫面）\n當我走到 EXIT 按 E，應該回到小鎮"
+        }
+      }
+    },
+    {
+      "name": "學習4：電動玩具測驗機",
+      "fields": {
+        "role": {
+          "example": "你是熟悉 three.js 和網頁遊戲的程式老師，請用大一同學聽得懂的話說明你改了哪裡"
+        },
+        "goal": {
+          "example": "完成 arcade.js：做出一台復古電玩風格的測驗機，從題庫出 5 題"
+        },
+        "audience": {
+          "example": "大一同學與老師，在電腦（鍵盤滑鼠）和手機（觸控）上試玩"
+        },
+        "content": {
+          "example": "用 fetch(\"data/questions.csv\") 讀題庫，用欄位順序讀：第 0 欄題目、第 1～4 欄選項 A～D、第 5 欄答案（A/B/C/D）；每次隨機抽 5 題不重複。畫面流程：標題畫面「INSERT COIN」閃爍 → 按 START 開始 → 出題 → 結果畫面（YOU WIN 或 GAME OVER、分數、最高分）"
+        },
+        "layout": {
+          "example": "全部畫在 #arcade 裡：黑色螢幕、綠色或青色像素風字（monospace、文字發光 text-shadow）、螢幕上有掃描線（CSS repeating-linear-gradient）；上方一列顯示 SCORE、生命 ❤❤❤、倒數秒數；下方四個圓形街機按鈕 A B C D（紅黃綠藍）"
+        },
+        "interaction": {
+          "example": "按鍵盤 A/B/C/D 或 1～4，或點按鈕作答；每題倒數 15 秒，時間到算答錯；答對 +100 分、畫面閃一下「+100」；答錯扣一顆愛心、螢幕左右震動；愛心用完就 GAME OVER；音效用 Web Audio 的方波（square）做 8-bit 聲音：答對兩個上升音、答錯一個低沉的嗶；最高分用 localStorage 存起來；結果畫面可以按 CONTINUE 再玩，或按 EXIT 離開（呼叫 onExit）"
+        },
+        "constraints": {
+          "example": "three.js 用資料夾裡的 lib/three.module.js，寫法是 import * as THREE from \"three\"（index.html 已設定 importmap），不要用 CDN，也不要載入外部模型、圖片或字型。3D 物件全部用 three.js 內建幾何（Box、Cylinder、Cone、Sphere、Plane）組合，招牌文字用 CanvasTexture 畫。3D 小鎮寫在 main.js，電玩測驗機寫在 arcade.js（main.js 用 import { openArcade } from \"./arcade.js\" 呼叫），index.html 不要改。題目在 data/questions.csv，用相對路徑讀取。請給我這一步要改的檔案的完整內容並註明檔名，每一段程式都加上中文註解，已經完成的功能要保留",
+          "hint": "老師已寫好共同限制，按一下帶入；這一步有特別要求再補在後面"
+        },
+        "acceptance": {
+          "example": "當我在機台前按 E，應該看到閃爍的 INSERT COIN\n當我答對，應該聽到 8-bit 音效、SCORE 加 100\n當我答錯或時間到，應該看到少一顆愛心、螢幕震動\n當我按 EXIT，應該回到店裡、可以繼續走路"
+        }
+      }
+    },
+    {
+      "name": "學習5：手機也能玩",
+      "fields": {
+        "role": {
+          "example": "你是熟悉 three.js 和網頁遊戲的程式老師，請用大一同學聽得懂的話說明你改了哪裡"
+        },
+        "goal": {
+          "example": "手機上沒有鍵盤，也能走路、進門和作答"
+        },
+        "audience": {
+          "example": "大一同學與老師，在電腦（鍵盤滑鼠）和手機（觸控）上試玩"
+        },
+        "layout": {
+          "example": "畫面左下角放 ↑ ↓ ← → 四個半透明方向按鈕，右下角放一個圓形「E」按鈕；只在觸控裝置顯示（matchMedia(\"(pointer: coarse)\")）"
+        },
+        "interaction": {
+          "example": "按住方向按鈕等於按住方向鍵，放開停下；「E」按鈕等於按 E；測驗機的 A B C D 按鈕可以直接點；手機直立時，測驗機畫面寬度改成 95%，字也跟著變小"
+        },
+        "constraints": {
+          "example": "three.js 用資料夾裡的 lib/three.module.js，寫法是 import * as THREE from \"three\"（index.html 已設定 importmap），不要用 CDN，也不要載入外部模型、圖片或字型。3D 物件全部用 three.js 內建幾何（Box、Cylinder、Cone、Sphere、Plane）組合，招牌文字用 CanvasTexture 畫。3D 小鎮寫在 main.js，電玩測驗機寫在 arcade.js（main.js 用 import { openArcade } from \"./arcade.js\" 呼叫），index.html 不要改。題目在 data/questions.csv，用相對路徑讀取。請給我這一步要改的檔案的完整內容並註明檔名，每一段程式都加上中文註解，已經完成的功能要保留",
+          "hint": "老師已寫好共同限制，按一下帶入；這一步有特別要求再補在後面"
+        },
+        "acceptance": {
+          "example": "當我在瀏覽器 F12 切換成手機模式，按住 ↑ 按鈕，應該看到主角往前走\n當我走到門口按「E」按鈕，應該進到電玩店\n當我把手機轉成直立，應該看到測驗機的題目和按鈕都在畫面裡"
+        }
+      }
+    }
+  ],
+  "checklist": [
+    "three.js 用 lib/three.module.js，沒有用 CDN",
+    "main.js、arcade.js 每一段都有中文註解",
+    "主角不會穿牆，可以進出電玩店",
+    "測驗機從 questions.csv 隨機出 5 題，有分數、愛心、倒數和 8-bit 音效",
+    "手機模式可以走路、進門、作答",
+    "GitHub Pages 網址打得開，而且和電腦上看到的一樣"
+  ]
+}

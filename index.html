@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>小鎮電玩店測驗</title>
+<link rel="stylesheet" href="style.css">
+<!-- 老師已寫好：讓 import 'three' 讀資料夾裡的 three.js（不用 CDN） -->
+<script type="importmap">
+{ "imports": { "three": "./lib/three.module.js" } }
+</script>
+</head>
+<body>
+<!-- 3D 小鎮畫在這裡（main.js 會自動放進 canvas） -->
+<div id="hud"></div>      <!-- 提示文字、按鈕放這裡 -->
+<div id="arcade"></div>   <!-- 電玩測驗機畫面放這裡（arcade.js 負責） -->
+<script type="module" src="main.js"></script>
+</body>
+</html>
